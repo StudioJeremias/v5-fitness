@@ -4,7 +4,7 @@ $$("[data-wa]").forEach(a=>liga(a,pad));$("[data-year]").textContent=new Date().
 // títulos: cada palavra sobe de trás de uma linha
 const pal=el=>{const w=el.textContent.trim().split(/\s+/);el.dataset.w="";el.replaceChildren(...w.flatMap((x,i)=>{const o=document.createElement("span"),n=document.createElement("span");o.className="w";o.style.setProperty("--i",i);n.textContent=x;o.append(n);return i?[" ",o]:[o]}))};$$("h2").forEach(pal);
 // menu
-const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("open",v);bg.setAttribute("aria-expanded",v);bg.setAttribute("aria-label",v?"Fechar menu":"Abrir menu")};bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));
+const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("open",v);bg.setAttribute("aria-expanded",v);bg.setAttribute("aria-label",v?"Fechar menu":"Abrir menu")};bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));addEventListener("keydown",e=>{if(e.key=="Escape"&&nav.classList.contains("open")){abre(false);bg.focus()}});
 // horário de Rio Largo, com as datas especiais do fim do ano (post da academia)
 const N={0:[8,14],1:[5,23],2:[5,23],3:[5,23],4:[5,23],5:[5,23],6:[8,18]},E={"2026-12-24":[8,18],"2026-12-31":[8,18],"2026-12-25":null,"2027-01-01":null},D=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const fmt=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Maceio",dateStyle:"short",timeStyle:"short"}),dia=(s,k)=>{const d=new Date(s+"T12:00Z");d.setUTCDate(d.getUTCDate()+k);const i=d.toISOString().slice(0,10),w=d.getUTCDay();return{w,h:i in E?E[i]:N[w]}};
@@ -17,9 +17,6 @@ const F=$("[data-frase]");if(F.dataset.t!=f){F.textContent=f;F.dataset.t=f;pal(F
 $("[data-aviso]").textContent=s<="2027-01-01"?"No fim do ano: 24 e 31/12, das 8h às 18h. Fechada em 25/12 e 01/01.":"Em feriados, confirme o horário pelo WhatsApp.";
 $$(".sem li").forEach(l=>{const x=+l.dataset.d==w;l.classList.toggle("hoje",x);l.classList.toggle("fechada",x&&!o);const r=x?o:N[+l.dataset.d],c=l.querySelector(".col span"),[a1,b1]=l.querySelectorAll("em"),z=r||[5,23];c.style.top=(z[0]-5)/18*100+"%";c.style.height=(z[1]-z[0])/18*100+"%";a1.textContent=r?r[0]+"h":"Folga";b1.textContent=r?r[1]+"h":"";l.querySelector(".agora")?.remove();if(x&&on){const a=document.createElement("i");a.className="agora";a.style.top=(h-5)/18*100+"%";l.querySelector(".col").append(a)}})};
 hora();setInterval(hora,6e4);
-// cinco motivos: o quinto é de quem escreve
-const seu=$("#seu"),ops=$$(".lista button"),soma=()=>{const m=ops.filter(b=>b.getAttribute("aria-pressed")=="true").map(b=>b.dataset.m),x=seu.value.trim();$(".seu").classList.toggle("cheio",!!x);if(x)m.push(x);const n=["Nenhum motivo marcado","Um motivo","Dois motivos","Três motivos","Quatro motivos","Cinco motivos"][m.length];$("[data-conta]").textContent=m.length?`${n}: ${m.join(", ")}.`:`${n}. Escolha pelo menos um.`;liga($("[data-soma]"),m.length?`Olá! Vi o site da V5 Fitness. Quero treinar por: ${m.join(", ")}. Como faço para começar?`:pad)};
-ops.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true");soma()});seu.oninput=soma;soma();
 // logo do menu e WhatsApp aparecem quando a logo grande sai
 new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$(".wa").classList.toggle("off",e.isIntersecting)},{rootMargin:"-70px 0px 0px"}).observe($(".topo__l"));
 // cada bloco entra uma vez
